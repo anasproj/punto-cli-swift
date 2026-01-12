@@ -44,8 +44,8 @@ struct Position: PositionProtocol {
         self.x = x
         self.y = y
     }
-    /*static func creer_position(x: Int, y: Int) -> PositionPlateau {
-        return PositionPlateau(x: x, y: y)
+    /*static func creer_position(x: Int, y: Int) -> Position {
+        return Position(x: x, y: y)
     }*/
     // Egalité_position : Position x Position -> Bool
     func egalite_position(_ pos: Position) -> Bool {
