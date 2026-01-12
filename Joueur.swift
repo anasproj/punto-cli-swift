@@ -15,12 +15,37 @@ Invariant :
 ||Le score ne peut pas dépasser 2.
 */
 
+protocol ProtocolJoueur {
+    var pioche: [Carte] {get set}
+    var nom: String {get}
+    var couleur : Couleur {get}
+    var score : Int {get}
+    var sonTour : Bool {get set}
+
+    init(nom:String, couleur: Couleur)
+
+    //||Pré : Est_vide_pioche(Joueur) == false
+    //||Post :la taille de la Pioche diminue de 1, l'état du joueur est mis à  jour. 
+    //Tirer : Joueur -> Joueur x Carte
+    mutating func tirer()->Carte
+
+    //Est_vide_pioche : Joueur -> Bool
+    func est_vide_pioche()->Bool
+
+    //Consulter_score : Jouer -> Entier
+    func consulter_score()->Int
+
+
+
+}
+
+
 struct Joueur {
-    var pioche: [Carte]
-    let nom: String
-    let couleur : Couleur
-    var score : Int
-    var sonTour : Bool
+    public var nom:String  
+    public var couleur: Couleur
+    public private(set) var score: Int
+    public private(set) var sonTour: Bool
+    private var pioche: [Carte]
 
     /*init : 
     ||Rôle : Crée un nouveau joueur 
@@ -34,7 +59,9 @@ struct Joueur {
         self.couleur = couleur
         self.score = 0
         self.sonTour = false
-        self.pioche = []
+        self.pioche = Array(repeating: 0, count: capacity )
+
+        var 
 
         for v in 1...9 {
             if let c1 = Carte(couleur: couleur, valeur: v) {
