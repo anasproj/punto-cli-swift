@@ -14,6 +14,11 @@ import Foundation
 //|| Il possède chaque valeur (de 1 à  9) en double. 
 //|| Toutes les cartes sont disposées face cachée dans la pile (pioche) du joueur*
 
+protocol ProtocolCarte {
+    var couleur : Couleur { get }
+    var valeur : Int { get }
+}
+
 enum Couleur: String {
     case bleu
     case rouge
@@ -21,15 +26,15 @@ enum Couleur: String {
     case jaune
 }
 
-struct Carte {
+struct Carte: ProtocolCarte {
     let couleur : Couleur //let car non modifiable
     let valeur: Int
 
     init?(couleur:Couleur, valeur:Int) {
-        if ( valeur < 1 || valeur > 9) {
+        guard ( valeur >= 1 && valeur <= 9) else {
             return nil
         }
         self.couleur = couleur
         self.valeur = valeur
-    }
+    } 
 }
