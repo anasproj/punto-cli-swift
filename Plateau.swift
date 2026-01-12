@@ -64,4 +64,9 @@ Le joueur ayant le plus grand nombre de séries de 4 cartes alignées gagne.
 En cas d'égalité, le plus grand nombre de séries de 3 cartes.
 En cas d'égalité, le plus grand nombre de séries de 2 cartes.
 Si l'égalité persiste, la manche est nulle.*/
-Plateau
+protocol PlateauProtocol{
+    func possibilité_poser_carte(_ c : Carte,_ pos : Position) -> Bool
+    mutating func poser_carte(_ c : Carte,_ pos : Position)
+    func victoire_manche()-> Joueur?
+
+}
