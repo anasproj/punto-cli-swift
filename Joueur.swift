@@ -40,12 +40,12 @@ protocol ProtocolJoueur {
 }
 
 
-struct Joueur {
+struct Joueur: ProtocolJoueur {
     public var nom:String  
     public var couleur: Couleur
     public private(set) var score: Int
-    public private(set) var sonTour: Bool
-    private var pioche: [Carte]
+    public var sonTour: Bool
+    var pioche: [Carte]
 
     /*init : 
     ||Rôle : Crée un nouveau joueur 
@@ -59,22 +59,87 @@ struct Joueur {
         self.couleur = couleur
         self.score = 0
         self.sonTour = false
-        self.pioche = Array(repeating: 0, count: capacity )
 
-        var 
+        //Creer une carte sans importance, qui sers à juste remplir le tableau
+        let carteParDefaut = Carte(couleur: self.couleur, valeur: 1)!
 
-        for v in 1...9 {
-            if let c1 = Carte(couleur: couleur, valeur: v) {
-                self.pioche = self.pioche + [c1]
-            }
-            if let c2 = Carte(couleur: couleur, valeur: v) {
-                self.pioche = self.pioche + [c2]
-            }
+        self.pioche = Array(repeating: carteParDefaut, count: 18)
+        
+        for i in 0..<9 {
+            self.pioche[i]=Carte(couleur: self.couleur, valeur: i+1)!
         }
+        for j in 9..<18 {
+            self.pioche[j]=Carte(couleur:self.couleur, valeur: j-8)!
+        }
+
+
+        
+        //MELANGE DES CARTES
+
+        // Création d'un Tuple par défaut pour initialiser le tableau fixe
+        let associationParDefaut = (carte: self.pioche[0], valAleatoire: Float(0.0))
+        
+        //Création du tableau de mélange
+        var tableauMelange = Array(repeating: associationParDefaut, count: 18)
+        
+        //Remplissage case par case , en associant une valeur aleatoire
+        for k in 0..<18 {
+            let valeur_aleatoire = Float.random(in: 0...1)
+            // On remplace la case k par le vrai couple (Carte, Aleatoire)
+            tableauMelange[k] = (carte: self.pioche[k], valAleatoire: valeur_aleatoire)
+        }
+        
+        //Tri du tableau
+        for i in 0..<18 {
+            for j in 1..<18-i {
+                if tableauMelange[j-1].valAleatoire > tableauMelange[j].valAleatoire {
+                    let temp = tableauMelange[j-1]
+                    tableauMelange[j-1] = tableauMelange[j]
+                    tableauMelange[j] = temp
+                }
+            }
+        }   
+        // Recopie les cartes mélangées dans la pioche
+        for k in 0..<18 {
+            self.pioche[k] = tableauMelange[k].carte
+        }
+
+    }
+          
+    /*||Rôle : Retire la carte situé au sommet de la pioche (le joueur tire la carte  au somme de la pioche)
+    ||Pré : Est_vide_pioche(Joueur) == false
+    ||Post :la taille de la Pioche diminue de 1, l'état du joueur est mis à  jour. 
+    ||Résultat : renvoie une carte de sa pioche et l'état du joueur est mis à  jour
+    ||Invariant : Le nombre total de carte (dans la Pioche + poser sur le plateau) est égal à  18 pour chaque joueur
+    Tirer : Joueur -> Joueur x Carte */
+    mutating func tirer() -> Carte {
+            let indexDerniereCarte = self.pioche.count-1
+            let carteTiree = self.pioche[indexDerniereCarte]
+            var nouvellePioche = Array(repeating:self.pioche[0], count:indexDerniereCarte)
+
+            // On recopie la pioche sans la derniere carte
+            for i in 0..<indexDerniereCarte {
+                nouvellePioche[i]=self.pioche[i]
+            }
+            self.pioche=nouvellePioche
+            return carteTiree  
     }
 
 
-  
-    
 
-}
+
+    /*Est_vide_pioche : Joueur -> Bool
+    Role : indique si le joueur n'a plus de cates (utile pour la condition d'égalité/fin de manche)*/
+    func est_vide_pioche() -> Bool {
+        return self.pioche.count == 0
+    }
+
+
+    /*Consulter_score : Jouer -> Entier
+    Role : renvoie le nombre de manchesgagnées*/
+    func consulter_score() -> Int {
+        return self.score
+    }
+
+
+ }
