@@ -35,10 +35,11 @@ Victoire_manche  :
     || Renvoie Aucun sinon.
 Victoire_manche : Plateau -> Joueur U {Aucun}
 
-Ajouter_victoire_manche :
+//PAS A LA BONNE PLACE
+// Ajouter_victoire_manche :
 || Rôle : Incrémente le nombre de victoires de manche d'un joueur.
 
-|| Pré :
+// PAS A LA BONNE PLACE|| Pré :
     || Le joueur est valide.
     || Le nombre de victoires de manche du joueur est strictement inférieur à  2.
 || Post : Le nombre de victoires de manche du joueur est augmenté de 1.
@@ -68,5 +69,12 @@ protocol PlateauProtocol{
     func possibilité_poser_carte(_ c : Carte,_ pos : Position) -> Bool
     mutating func poser_carte(_ c : Carte,_ pos : Position)
     func victoire_manche()-> Joueur?
+    func carte_position(_ pos : Position)->Carte?
 
+}
+
+struct PlateauStruct : PlateauProtocol{
+    init(){
+        self.tab=Array(repating: Array(repeating : ,count :6),count:6)
+    }
 }
