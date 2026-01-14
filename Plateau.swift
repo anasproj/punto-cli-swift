@@ -79,10 +79,87 @@ struct PlateauStruct : PlateauProtocol{
     init(){
         self.tab=Array(repeating: Array(repeating : nil ,count :6),count:6)
     }
-    func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
-        //vérifier si la position et la carte fournie sont valides
-        assert(c.valeur >=1 && c.valeur <=9 && pos.x >=0 && pos.x <=6 && pos.y>=0 && pos.y<=6,"préconditions non respectées"
-
-        }
+    private func recouvrement_valide(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
+        guard tab[pos.y][pos.x]!=nil else {
+        return true
     }
+        guard c.valeur > tab[pos.y][pos.x].valeur else {
+            return false
+        }
+        return true
+    }
+    private func plateau_est_vide() -> Bool {
+    var estVide = true
+    var y = 0
+
+    while y < tab.count && estVide {
+        var x = 0
+        while x < tab[y].count && estVide {
+            if tab[y][x] != nil {
+                estVide = false 
+            }
+            x += 1
+        }
+        y += 1
+    }
+
+    return estVide
+}
+
+
+    private func adjacence_valide(_ c: ProtocolCarte, _ pos: PositionProtocol) -> Bool {
+    //Si plateau vide, on peut poser la première carte
+    if plateau_est_vide() {
+        return true
+    }
+
+    //Vérifier les cases adjacentes
+    var trouveAdjacente = false
+    var dy = -1
+
+    while dy <= 1 && !trouveAdjacente {
+        var dx = -1
+        while dx <= 1 && !trouveAdjacente {
+            // on ignore la case elle-même
+            if dx != 0 || dy != 0 {
+                let nx = pos.x + dx
+                let ny = pos.y + dy
+
+                // vérifier qu’on reste dans le plateau
+                if nx >= 0 && nx < 6 && ny >= 0 && ny < 6 {
+                    if tab[ny][nx] != nil {
+                        trouveAdjacente = true
+                    }
+                }
+            }
+            dx += 1
+        }
+        dy += 1
+    }
+
+    return trouveAdjacente
+}
+
+    func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
+        
+        //vérifier si la position et la carte fournie sont valides
+        assert(c.valeur >=1 && c.valeur <=9 && pos.x >=0 && pos.x <=6 && pos.y>=0 && pos.y<=6,"préconditions non respectées")
+        // 2. Vérifier la règle de recouvrement
+        guard recouvrement_valide(c, pos) else {
+            return false
+        }
+
+        // 3. Vérifier la règle d’adjacence
+        guard adjacence_valide(pos) else {
+            return false
+        }
+
+        // 4. Vérifier la contrainte d’aire de jeu (6x6 virtuel)
+        guard aire_de_jeu_valide(pos) else {
+            return false
+        }
+
+        return true
+            }
+        
 }
