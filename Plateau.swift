@@ -66,15 +66,23 @@ En cas d'égalité, le plus grand nombre de séries de 3 cartes.
 En cas d'égalité, le plus grand nombre de séries de 2 cartes.
 Si l'égalité persiste, la manche est nulle.*/
 protocol PlateauProtocol{
-    func possibilité_poser_carte(_ c : Carte,_ pos : Position) -> Bool
-    mutating func poser_carte(_ c : Carte,_ pos : Position)
+    init()
+    func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol) -> Bool
+    mutating func poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)
     func victoire_manche()-> Joueur?
-    func carte_position(_ pos : Position)->Carte?
+    func carte_position(_ pos : PositionProtocol)->Carte?
 
 }
 
 struct PlateauStruct : PlateauProtocol{
+    private var tab :[[ProtocolCarte?]]
     init(){
-        self.tab=Array(repating: Array(repeating : ,count :6),count:6)
+        self.tab=Array(repeating: Array(repeating : nil ,count :6),count:6)
+    }
+    func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
+        //vérifier si la position et la carte fournie sont valides
+        assert(c.valeur >=1 && c.valeur <=9 && pos.x >=0 && pos.x <=6 && pos.y>=0 && pos.y<=6,"préconditions non respectées"
+
+        }
     }
 }
