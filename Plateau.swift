@@ -70,76 +70,92 @@ protocol PlateauProtocol{
     func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol) -> Bool
     mutating func poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)
     func victoire_manche()-> Joueur?
-    func carte_position(_ pos : PositionProtocol)->Carte?
+    func carte_position(_ pos : PositionProtocol)->ProtocolCarte?
 
 }
 
 struct PlateauStruct : PlateauProtocol{
-    private var tab :[[ProtocolCarte?]]
-    init(){
-        self.tab=Array(repeating: Array(repeating : nil ,count :6),count:6)
+    private var tab :[PositionProtocol:ProtocolCarte]=[:]
+    private var joueurs: [ProtocolJoueur]
+
+    init(joueurs:[ProtocolJoueur]){
+        self.tab=[:]
+        self.joueurs=[joueurs]
     }
     private func recouvrement_valide(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
-        guard tab[pos.y][pos.x]!=nil else {
-        return true
-    }
-        guard c.valeur > tab[pos.y][pos.x].valeur else {
-            return false
+        if let ancienne=tab[pos]{
+            return c.valeur>ancienne.valeur
         }
         return true
     }
     private func plateau_est_vide() -> Bool {
-    var estVide = true
-    var y = 0
-
-    while y < tab.count && estVide {
-        var x = 0
-        while x < tab[y].count && estVide {
-            if tab[y][x] != nil {
-                estVide = false 
-            }
-            x += 1
-        }
-        y += 1
-    }
-
-    return estVide
+        return tab.isEmpty
 }
 
 
     private func adjacence_valide(_ c: ProtocolCarte, _ pos: PositionProtocol) -> Bool {
-    //Si plateau vide, on peut poser la première carte
-    if plateau_est_vide() {
-        return true
-    }
+        //Si plateau vide, on peut poser la première carte
+        if plateau_est_vide() {
+            return true
+        }
+        //Vérifier les cases adjacentes
+        var trouveAdjacente = false
+        var dy = -1
 
-    //Vérifier les cases adjacentes
-    var trouveAdjacente = false
-    var dy = -1
-
-    while dy <= 1 && !trouveAdjacente {
-        var dx = -1
-        while dx <= 1 && !trouveAdjacente {
-            // on ignore la case elle-même
-            if dx != 0 || dy != 0 {
-                let nx = pos.x + dx
-                let ny = pos.y + dy
-
-                // vérifier qu’on reste dans le plateau
-                if nx >= 0 && nx < 6 && ny >= 0 && ny < 6 {
-                    if tab[ny][nx] != nil {
-                        trouveAdjacente = true
+        while dy <= 1 && !trouveAdjacente {
+            var dx = -1
+            while dx <= 1 && !trouveAdjacente {
+                // on ignore la case elle-même
+                if dx != 0 || dy != 0 {
+                    let voisin = Position(x:pos.x+dx,y:pos.y+dy)
+                    if cartes[voisin]!=nil{
+                        trouveAdjacente=true
                     }
                 }
+                dx += 1
             }
-            dx += 1
+            dy += 1
         }
-        dy += 1
+        return trouveAdjacente
     }
-
-    return trouveAdjacente
-}
-
+    private func aire_de_jeu_valide(_ pos: PositionProtocol) -> Bool {
+            // si le plateau est vide, largeur et hauteur = 1 -> OK
+        if plateau_est_vide() {
+            return true
+        }
+            
+        // initialisation min/max avec la nouvelle carte
+        var minX = pos.x
+        var maxX = pos.x
+        var minY = pos.y
+        var maxY = pos.y
+        
+        // parcourir toutes les cartes déjà posées
+        for cartePos in cartes.keys {
+            if cartePos.x < minX {
+                minX = cartePos.x
+            }
+            if cartePos.x > maxX {
+                maxX = cartePos.x
+            }
+            if cartePos.y < minY {
+                minY = cartePos.y
+            }
+            if cartePos.y > maxY {
+                maxY = cartePos.y
+            }
+        }
+            
+        let largeur = maxX - minX + 1
+        let hauteur = maxY - minY + 1
+            
+        // vérifier que la largeur et la hauteur ne dépassent pas 6
+        if largeur <= 6 && hauteur <= 6 {
+            return true
+        } else {
+            return false
+        }
+    }
     func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
         
         //vérifier si la position et la carte fournie sont valides
@@ -160,6 +176,106 @@ struct PlateauStruct : PlateauProtocol{
         }
 
         return true
+    }
+    mutating func poser_carte(_ c: ProtocolCarte, _ pos: PositionProtocol) {
+        assert(possibilité_poser_carte(c, pos), "Coup invalide")
+        tab[pos] = c
+    }
+    func carte_position(_ pos: PositionProtocol) -> ProtocolCarte? {
+        return cartes[pos]
+    }
+    // Vérifie s'il y a un alignement de n cartes pour une couleur donnée
+    private func compteAlignements(_ n: Int, couleur: Couleur) -> Int {
+        var compte = 0
+
+        for pos in tab.keys {
+            guard let carte = tab[pos], carte.couleur == couleur else { continue }
+
+            // directions : horizontal, vertical, diagonales
+            let directions = [
+                (dx: 1, dy: 0),   // horizontal
+                (dx: 0, dy: 1),   // vertical
+                (dx: 1, dy: 1),   // diagonale haut-droite
+                (dx: 1, dy: -1)   // diagonale bas-droite
+            ]
+
+            for dir in directions {
+                var countDir = 1
+                var x = pos.x
+                var y = pos.y
+
+                while countDir < n {
+                    x += dir.dx
+                    y += dir.dy
+                    let posSuivante = Position(x: x, y: y)
+                    if let c = tab[posSuivante], c.couleur == couleur {
+                        countDir += 1
+                    } else {
+                        break
+                    }
+                }
+                if countDir == n {
+                    compte += 1
+                }
             }
-        
+        }
+        return compte
+    }
+
+    func victoire_manche() -> ProtocolJoueur? {
+
+        var gagnant: ProtocolJoueur? = nil
+
+        //Vérification victoire immédiate (5 cartes alignées)
+        var i = 0
+        while i < joueurs.count && gagnant == nil {
+            let joueur = joueurs[i]
+            let nbAlign5 = compteAlignements(5, couleur: joueur.couleur)
+            if nbAlign5 > 0 {
+                gagnant = joueur
+            }
+            i += 1
+        }
+
+        //Vérification fin de pioche / plateau rempli
+        if gagnant == nil && tab.count >= 36 {
+
+        var meilleurJoueur: ProtocolJoueur? = nil
+        var maxS4 = -1
+        var maxS3 = -1
+        var maxS2 = -1
+        var egalite = false
+
+        var j = 0
+        while j < joueurs.count {
+            let joueur = joueurs[j]
+            let s4 = compteAlignements(4, couleur: joueur.couleur)
+            let s3 = compteAlignements(3, couleur: joueur.couleur)
+            let s2 = compteAlignements(2, couleur: joueur.couleur)
+
+            if s4 > maxS4 ||    (s4 == maxS4 && s3 > maxS3) ||   (s4 == maxS4 && s3 == maxS3 && s2 > maxS2) {
+                // Nouveau leader
+                meilleurJoueur = joueur
+                maxS4 = s4
+                maxS3 = s3
+                maxS2 = s2
+                egalite = false
+            } else if s4 == maxS4 && s3 == maxS3 && s2 == maxS2 {
+                // Égalité avec le leader actuel
+                egalite = true
+            }
+
+                j += 1
+        }
+
+        if !egalite {
+            gagnant = meilleurJoueur
+        }
+        // sinon gagnant reste nil en cas d'égalité
+        }
+
+        //Retour final
+        return gagnant
+    }
+
 }
