@@ -33,7 +33,7 @@ protocol PositionProtocol {
     /// - Post: Aucune modification de l'état du jeu (fonction d'observation)
     func egalite_position(_ pos: Position) -> Bool
 }
-struct Position: PositionProtocol {
+struct Position: PositionProtocol,Hashable {
 
     let x: Int
     let y: Int
