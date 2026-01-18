@@ -35,6 +35,8 @@ protocol ProtocolJoueur {
     //Consulter_score : Jouer -> Entier
     func consulter_score()->Int
 
+    //Ajouter_victoire_manche : Joueur -> Joueur
+    mutating func ajouter_victoire_manche()
 
 
 }
@@ -136,10 +138,21 @@ struct Joueur: ProtocolJoueur {
 
 
     /*Consulter_score : Jouer -> Entier
-    Role : renvoie le nombre de manchesgagnées*/
+    Role : renvoie le nombre de manches gagnées*/
     func consulter_score() -> Int {
         return self.score
     }
 
+    
+    /*|| Rôle : Incrémente le nombre de victoires de manche d'un joueur.
+    || Pré :
+    || Le joueur est valide.
+    || Le nombre de victoires de manche du joueur est strictement inférieur à  2.
+    || Post : Le nombre de victoires de manche du joueur est augmenté de 1.
+    || Résultat :Renvoie le joueur mis à  jour.
+    Ajouter_victoire_manche : Joueur -> Joueur*/
+    mutating func ajouter_victoire_manche() {
+        self.score += 1
+    }
 
  }
