@@ -66,7 +66,7 @@ En cas d'égalité, le plus grand nombre de séries de 3 cartes.
 En cas d'égalité, le plus grand nombre de séries de 2 cartes.
 Si l'égalité persiste, la manche est nulle.*/
 protocol PlateauProtocol{
-    init()
+    init(joueurs:Joueur)
     func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol) -> Bool
     mutating func poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)
     func victoire_manche()-> Joueur?
@@ -74,11 +74,11 @@ protocol PlateauProtocol{
 
 }
 
-struct PlateauStruct : PlateauProtocol{
-    private var tab :[PositionProtocol:ProtocolCarte]=[:]
-    private var joueurs: [ProtocolJoueur]
+struct Plateau : PlateauProtocol{
+    private var tab :[Position:Carte]=[:]
+    private var joueurs: [Joueur]
 
-    init(joueurs:[ProtocolJoueur]){
+    init(joueurs:[Joueur]){
         self.tab=[:]
         self.joueurs=[joueurs]
     }
@@ -108,7 +108,7 @@ struct PlateauStruct : PlateauProtocol{
                 // on ignore la case elle-même
                 if dx != 0 || dy != 0 {
                     let voisin = Position(x:pos.x+dx,y:pos.y+dy)
-                    if cartes[voisin]!=nil{
+                    if tab[voisin]!=nil{
                         trouveAdjacente=true
                     }
                 }
@@ -131,7 +131,7 @@ struct PlateauStruct : PlateauProtocol{
         var maxY = pos.y
         
         // parcourir toutes les cartes déjà posées
-        for cartePos in cartes.keys {
+        for cartePos in tab.keys {
             if cartePos.x < minX {
                 minX = cartePos.x
             }
@@ -159,7 +159,7 @@ struct PlateauStruct : PlateauProtocol{
     func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
         
         //vérifier si la position et la carte fournie sont valides
-        assert(c.valeur >=1 && c.valeur <=9 && pos.x >=0 && pos.x <=6 && pos.y>=0 && pos.y<=6,"préconditions non respectées")
+        assert(c.valeur >=1 && c.valeur <=9 ,"préconditions non respectées")
         // 2. Vérifier la règle de recouvrement
         guard recouvrement_valide(c, pos) else {
             return false
@@ -182,7 +182,7 @@ struct PlateauStruct : PlateauProtocol{
         tab[pos] = c
     }
     func carte_position(_ pos: PositionProtocol) -> ProtocolCarte? {
-        return cartes[pos]
+        return tab[pos]
     }
     // Vérifie s'il y a un alignement de n cartes pour une couleur donnée
     private func compteAlignements(_ n: Int, couleur: Couleur) -> Int {
