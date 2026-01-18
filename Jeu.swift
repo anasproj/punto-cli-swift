@@ -10,7 +10,7 @@ protocol ProtocolJeu {
     var j1: Joueur { get set }
     var j2: Joueur { get set }
     
-   // var plateau: Plateau { get set }  Attente Mustapha
+    var plateau: Plateau { get set }  
     
     // init_jeu : Nom1 x Couleur1 x Nom2 x Couleur2 -> Jeu
     init(nomJ1: String, couleurJ1: Couleur, nomJ2: String, couleurJ2: Couleur)
@@ -25,7 +25,7 @@ struct Jeu: ProtocolJeu {
     var j1: Joueur
     var j2: Joueur
     
-    //var plateau: Plateau  Attente Mustapha
+    var plateau: Plateau 
 
     init(nomJ1: String, couleurJ1: Couleur, nomJ2: String, couleurJ2: Couleur) {
         
@@ -38,7 +38,7 @@ struct Jeu: ProtocolJeu {
         self.j2.sonTour = false
         
         
-        //self.plateau = Plateau() Attente Mustapha
+        self.plateau = Plateau(joueurs: [self.j1, self.j2])
     }
 
 
