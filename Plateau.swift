@@ -67,10 +67,10 @@ En cas d'égalité, le plus grand nombre de séries de 2 cartes.
 Si l'égalité persiste, la manche est nulle.*/
 protocol PlateauProtocol{
     init(joueurs:[Joueur])
-    func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol) -> Bool
-    mutating func poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)
+    func possibilité_poser_carte(_ c : Carte,_ pos : Position) -> Bool
+    mutating func poser_carte(_ c : Carte,_ pos : Position)
     func victoire_manche()-> Joueur?
-    func carte_position(_ pos : PositionProtocol)->ProtocolCarte?
+    func carte_position(_ pos : Position)->Carte?
 
 }
 
@@ -80,9 +80,9 @@ struct Plateau : PlateauProtocol{
 
     init(joueurs:[Joueur]){
         self.tab=[:]
-        self.joueurs=[joueurs]
+        self.joueurs=joueurs
     }
-    private func recouvrement_valide(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
+    private func recouvrement_valide(_ c : Carte,_ pos : Position)->Bool{
         if let ancienne=tab[pos]{
             return c.valeur>ancienne.valeur
         }
@@ -93,7 +93,7 @@ struct Plateau : PlateauProtocol{
 }
 
 
-    private func adjacence_valide(_ c: ProtocolCarte, _ pos: PositionProtocol) -> Bool {
+    private func adjacence_valide(_ pos: Position) -> Bool {
         //Si plateau vide, on peut poser la première carte
         if plateau_est_vide() {
             return true
@@ -118,7 +118,7 @@ struct Plateau : PlateauProtocol{
         }
         return trouveAdjacente
     }
-    private func aire_de_jeu_valide(_ pos: PositionProtocol) -> Bool {
+    private func aire_de_jeu_valide(_ pos: Position) -> Bool {
             // si le plateau est vide, largeur et hauteur = 1 -> OK
         if plateau_est_vide() {
             return true
@@ -156,7 +156,7 @@ struct Plateau : PlateauProtocol{
             return false
         }
     }
-    func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)->Bool{
+    func possibilité_poser_carte(_ c : Carte,_ pos : Position)->Bool{
         
         //vérifier si la position et la carte fournie sont valides
         assert(c.valeur >=1 && c.valeur <=9 ,"préconditions non respectées")
@@ -177,15 +177,51 @@ struct Plateau : PlateauProtocol{
 
         return true
     }
-    mutating func poser_carte(_ c: ProtocolCarte, _ pos: PositionProtocol) {
+    mutating func poser_carte(_ c: Carte, _ pos: Position) {
         assert(possibilité_poser_carte(c, pos), "Coup invalide")
         tab[pos] = c
     }
-    func carte_position(_ pos: PositionProtocol) -> ProtocolCarte? {
+    func carte_position(_ pos: Position) -> Carte? {
         return tab[pos]
     }
     // Vérifie s'il y a un alignement de n cartes pour une couleur donnée
-    private func compteAlignements(_ n: Int, couleur: Couleur) -> Int {
+    /*private func compteAlignements(_ n: Int, couleur: Couleur) -> Int {
+    let directions = [(1,0),(0,1),(1,1),(1,-1)]
+    var total = 0
+
+    for pos in tab.keys {
+        guard tab[pos]?.couleur == couleur else { continue }
+
+        for (dx, dy) in directions {
+            // Vérifier que pos est le DÉBUT de l’alignement
+            let precedent = Position(x: pos.x - dx, y: pos.y - dy)
+            if tab[precedent]?.couleur == couleur { continue }
+
+            // Compter la longueur
+            var longueur = 1
+            while longueur < n {
+                let p = Position(x: pos.x + dx * longueur,
+                                 y: pos.y + dy * longueur)
+                if tab[p]?.couleur == couleur {
+                    longueur += 1
+                } else {
+                    break
+                }
+            }
+
+            // Vérifier que c’est EXACTEMENT n
+            let suivant = Position(x: pos.x + dx * longueur,
+                                    y: pos.y + dy * longueur)
+
+            if longueur == n && tab[suivant]?.couleur != couleur {
+                total += 1
+            }
+        }
+    }
+    return total
+}*/
+
+    private func compteAlignements(_ n: Int, couleur: Couleur) -> Int { //possible erreur dans le comptage des alignements<5
         var compte = 0
 
         for pos in tab.keys {
@@ -222,9 +258,9 @@ struct Plateau : PlateauProtocol{
         return compte
     }
 
-    func victoire_manche() -> ProtocolJoueur? {
+    func victoire_manche() -> Joueur? {
 
-        var gagnant: ProtocolJoueur? = nil
+        var gagnant: Joueur? = nil
 
         //Vérification victoire immédiate (5 cartes alignées)
         var i = 0
@@ -240,7 +276,7 @@ struct Plateau : PlateauProtocol{
         //Vérification fin de pioche / plateau rempli
         if gagnant == nil && tab.count >= 36 {
 
-        var meilleurJoueur: ProtocolJoueur? = nil
+        var meilleurJoueur: Joueur? = nil
         var maxS4 = -1
         var maxS3 = -1
         var maxS2 = -1
