@@ -66,7 +66,7 @@ En cas d'égalité, le plus grand nombre de séries de 3 cartes.
 En cas d'égalité, le plus grand nombre de séries de 2 cartes.
 Si l'égalité persiste, la manche est nulle.*/
 protocol PlateauProtocol{
-    init(joueurs:Joueur)
+    init(joueurs:[Joueur])
     func possibilité_poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol) -> Bool
     mutating func poser_carte(_ c : ProtocolCarte,_ pos : PositionProtocol)
     func victoire_manche()-> Joueur?
