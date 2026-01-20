@@ -155,6 +155,7 @@ struct Joueur: ProtocolJoueur {
     || Résultat :Renvoie le joueur mis à  jour.
     Ajouter_victoire_manche : Joueur -> Joueur*/
     mutating func ajouter_victoire_manche() {
+        assert(self.score < 2, "Erreur : Le joueur a déjà 2 victoires.")
         self.score += 1
     }
 
