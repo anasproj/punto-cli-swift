@@ -159,7 +159,11 @@ struct Plateau : PlateauProtocol{
     func possibilité_poser_carte(_ c : Carte,_ pos : Position)->Bool{
         
         //vérifier si la position et la carte fournie sont valides
+<<<<<<< HEAD
         assert(c.valeur >= 1 && c.valeur <= 9 , "préconditions non respectées")
+=======
+        assert(c.valeur >= 1 && c.valeur <= 9 ,"préconditions non respectées")
+>>>>>>> main
         // 2. Vérifier la règle de recouvrement
         guard recouvrement_valide(c, pos) else {
             return false
