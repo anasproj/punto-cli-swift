@@ -25,10 +25,11 @@ struct Jeu: ProtocolJeu {
     var j1: Joueur
     var j2: Joueur
     
-    var plateau: Plateau 
+    var plateau: Plateau
 
     init(nomJ1: String, couleurJ1: Couleur, nomJ2: String, couleurJ2: Couleur) {
-        
+
+        print("je doit faire l'init d'un Jeu")        
         // 1. On crée les deux joueurs
         self.j1 = Joueur(nom: nomJ1, couleur: couleurJ1)
         self.j2 = Joueur(nom: nomJ2, couleur: couleurJ2)
