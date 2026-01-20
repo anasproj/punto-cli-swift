@@ -108,7 +108,7 @@ struct Plateau : PlateauProtocol{
                 // on ignore la case elle-même
                 if dx != 0 || dy != 0 {
                     let voisin = Position(x:pos.x+dx,y:pos.y+dy)
-                    if tab[voisin]!=nil{
+                    if tab[voisin] != nil{
                         trouveAdjacente=true
                     }
                 }
@@ -159,7 +159,7 @@ struct Plateau : PlateauProtocol{
     func possibilité_poser_carte(_ c : Carte,_ pos : Position)->Bool{
         
         //vérifier si la position et la carte fournie sont valides
-        assert(c.valeur >=1 && c.valeur <=9 ,"préconditions non respectées")
+        assert(c.valeur >= 1 && c.valeur <= 9 ,"préconditions non respectées")
         // 2. Vérifier la règle de recouvrement
         guard recouvrement_valide(c, pos) else {
             return false
