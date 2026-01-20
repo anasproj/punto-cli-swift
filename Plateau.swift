@@ -185,77 +185,40 @@ struct Plateau : PlateauProtocol{
         return tab[pos]
     }
     // Vérifie s'il y a un alignement de n cartes pour une couleur donnée
-    /*private func compteAlignements(_ n: Int, couleur: Couleur) -> Int {
-    let directions = [(1,0),(0,1),(1,1),(1,-1)]
-    var total = 0
-
-    for pos in tab.keys {
-        guard tab[pos]?.couleur == couleur else { continue }
-
-        for (dx, dy) in directions {
-            // Vérifier que pos est le DÉBUT de l’alignement
-            let precedent = Position(x: pos.x - dx, y: pos.y - dy)
-            if tab[precedent]?.couleur == couleur { continue }
-
-            // Compter la longueur
-            var longueur = 1
-            while longueur < n {
-                let p = Position(x: pos.x + dx * longueur,
-                                 y: pos.y + dy * longueur)
-                if tab[p]?.couleur == couleur {
-                    longueur += 1
-                } else {
-                    break
-                }
-            }
-
-            // Vérifier que c’est EXACTEMENT n
-            let suivant = Position(x: pos.x + dx * longueur,
-                                    y: pos.y + dy * longueur)
-
-            if longueur == n && tab[suivant]?.couleur != couleur {
-                total += 1
-            }
-        }
-    }
-    return total
-}*/
-
-    private func compteAlignements(_ n: Int, couleur: Couleur) -> Int { //possible erreur dans le comptage des alignements<5
-        var compte = 0
+    private func compteAlignements(_ n: Int, couleur: Couleur) -> Int {
+        let directions = [(1,0),(0,1),(1,1),(1,-1)]
+        var total = 0
 
         for pos in tab.keys {
-            guard let carte = tab[pos], carte.couleur == couleur else { continue }
+            guard tab[pos]?.couleur == couleur else { continue }
 
-            // directions : horizontal, vertical, diagonales
-            let directions = [
-                (dx: 1, dy: 0),   // horizontal
-                (dx: 0, dy: 1),   // vertical
-                (dx: 1, dy: 1),   // diagonale haut-droite
-                (dx: 1, dy: -1)   // diagonale bas-droite
-            ]
+            for (dx, dy) in directions {
+                // Vérifier que pos est le DÉBUT de l’alignement
+                let precedent = Position(x: pos.x - dx, y: pos.y - dy)
+                if tab[precedent]?.couleur == couleur { continue }
 
-            for dir in directions {
-                var countDir = 1
-                var x = pos.x
-                var y = pos.y
-
-                while countDir < n {
-                    x += dir.dx
-                    y += dir.dy
-                    let posSuivante = Position(x: x, y: y)
-                    if let c = tab[posSuivante], c.couleur == couleur {
-                        countDir += 1
+                // Compter la longueur
+                var longueur = 1
+                while longueur < n {
+                    let p = Position(x: pos.x + dx * longueur,
+                                    y: pos.y + dy * longueur)
+                    if tab[p]?.couleur == couleur {
+                        longueur += 1
                     } else {
                         break
                     }
                 }
-                if countDir == n {
-                    compte += 1
+
+                // Vérifier que c’est EXACTEMENT n
+                let suivant = Position(x: pos.x + dx * longueur,
+                                        y: pos.y + dy * longueur)
+
+                if longueur == n && tab[suivant]?.couleur != couleur {
+                    total += 1
                 }
             }
         }
-        return compte
+        return total
     }
 
     func victoire_manche() -> Joueur? {
