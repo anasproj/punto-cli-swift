@@ -115,9 +115,10 @@ struct Joueur: ProtocolJoueur {
     ||Invariant : Le nombre total de carte (dans la Pioche + poser sur le plateau) est égal à  18 pour chaque joueur
     Tirer : Joueur -> Joueur x Carte */
     mutating func tirer() -> Carte {
+            assert(self.est_vide_pioche() == false, "Erreur : Pioche Vide !")
             let indexDerniereCarte = self.pioche.count-1
             let carteTiree = self.pioche[indexDerniereCarte]
-            assert(self.est_vide_pioche() == false, "Erreur : Pioche Vide !")
+            
 
             var nouvellePioche = Array(repeating:self.pioche[0], count:indexDerniereCarte)
 
