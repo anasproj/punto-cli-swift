@@ -68,7 +68,7 @@ struct Jeu: ProtocolJeu {
     ||Résultat : renvoie true si un joueur à  deux parties gagnées, false sinon  
     ||Invariant : le nombre de parties gagnées pour chaque joueur est strictement inférieur à  trois*/
     func victoire_jeu(joueur: Joueur) -> Bool {
-        return ( j1.consulter_score() == 2 || j2.consulter_score() == 2) 
+        return joueur.consulter_score() == 2 
     }
 }
     
