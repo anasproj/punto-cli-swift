@@ -14,6 +14,8 @@ struct Interface {
     // --- AFFICHAGE ---
 
     /// Affiche le message de bienvenue
+    private static var centreAffichage: Position? = nil
+
     static func introduction() {
         print("\n\(gras)=========================================")
         print("      BIENVENUE DANS LE JEU PUNTO      ")
@@ -32,21 +34,41 @@ struct Interface {
 
     /// Affiche l'état du plateau de jeu
     static func afficherPlateau(plateau: Plateau) {
+
+    // Si le centre n'est pas encore défini et que le plateau n'est pas vide
+    if centreAffichage == nil {
+        // On récupère UNE position existante (la première carte posée)
+        if let premierePosition = plateau.premierePosition() {
+            centreAffichage = premierePosition
+        }
+    }
+
         print("\n   \(gras)--- PLATEAU DE JEU ---\(reset)")
         
         // On affiche une zone virtuelle de -4 à 8 (suffisant pour voir l'action)
         // Les indices des colonnes (X)
+        let rayon = 6   // taille de la fenêtre (modifiable)
+
+let centreX = centreAffichage?.x ?? 0
+let centreY = centreAffichage?.y ?? 0
+
+let minX = centreX - rayon
+let maxX = centreX + rayon
+let minY = centreY - rayon
+let maxY = centreY + rayon
+
         print("    ", terminator: "")
-        for x in -4...8 {
+        for x in minX...maxX {
             print(String(format: "%2d ", x), terminator: "")
         }
         print("")
 
         // Les lignes (Y)
-        for y in -4...8 {
+        
+        for y in minY...maxY{
             print(String(format: "%2d |", y), terminator: "") // Indice ligne
             
-            for x in -4...8 {
+            for x in minX...maxX {
                 let pos = Position(x: x, y: y)
                 if let carte = plateau.carte_position(pos) {
                     // Récupère la couleur pour l'affichage
