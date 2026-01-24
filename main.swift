@@ -31,6 +31,7 @@ while partieEnCours {
     var mancheTerminee = false
     
     // On affiche le plateau vide au début
+    Interface.reinitialiserAffichagePlateau()
     Interface.afficherPlateau(plateau: jeu.plateau)
     
     while !mancheTerminee {
@@ -68,6 +69,7 @@ while partieEnCours {
         }
         
         // D. Affichage après le coup
+        
         Interface.afficherPlateau(plateau: jeu.plateau)
         
         // E. Vérification victoire manche
@@ -103,12 +105,32 @@ while partieEnCours {
         Interface.afficherVainqueurJeu(joueur: jeu.j2)
         partieEnCours = false
     } else {
-        // Préparation manche suivante (Réinitialisation plateau, etc.)
-        // IMPORTANT : Dans cette version simple, comme Jeu est une Struct immuable sur certains points,
-        // le plus simple pour "relancer" une manche proprement avec des nouvelles pioches serait de recréer les objets
-        // ou d'avoir une fonction "resetManche".
-        // Pour l'instant, le programme s'arrête ici car on n'a pas codé la réinitialisation de la pioche.
-        Interface.message("Fin de la manche. Relancez le programme pour jouer la suite (Version V1).")
-        partieEnCours = false
+        // --- PRÉPARATION DE LA MANCHE SUIVANTE ---
+        Interface.message("\n🔄 Personne n'a encore 2 victoires. On lance la manche suivante !")
+        
+        // 1. On sauvegarde les scores actuels
+        let scoreJ1 = jeu.j1.consulter_score()
+        let scoreJ2 = jeu.j2.consulter_score()
+        
+        // 2. On recrée le Jeu et le Plateau (ce qui remet les pioches à neuf, mais score à 0)
+        // Note: Ici on recrée carrément l'objet jeu pour être sûr que tout est propre
+        let nom1 = jeu.j1.nom
+        let c1 = jeu.j1.couleur
+        let nom2 = jeu.j2.nom
+        let c2 = jeu.j2.couleur
+        
+        jeu = Jeu(nomJ1: nom1, couleurJ1: c1, nomJ2: nom2, couleurJ2: c2)
+        
+        // 3. On restaure les scores en utilisant la fonction autorisée "ajouter_victoire_manche"
+        // On boucle autant de fois que nécessaire pour revenir au score d'avant
+        for _ in 0..<scoreJ1 {
+            jeu.j1.ajouter_victoire_manche()
+        }
+        
+        for _ in 0..<scoreJ2 {
+            jeu.j2.ajouter_victoire_manche()
+        }
+        
+        // 4. La boucle while(partieEnCours) va reprendre avec des joueurs tout neufs mais avec le bon score !
     }
 }
