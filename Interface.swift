@@ -137,7 +137,7 @@ let maxY = centreY + rayon
 
     /// Affiche le grand vainqueur de la partie
     static func afficherVainqueurJeu(joueur: Joueur) {
-        print("\n\(gras)\(jaune)🎉🎉🎉 VICTOIRE FINALE 🎉🎉🎉")
+        print("\n\(gras)\(jaune)VICTOIRE FINALE ")
         print("Félicitations à \(joueur.nom) qui remporte la partie !")
         print("=========================================\(reset)\n")
     }
@@ -148,7 +148,15 @@ let maxY = centreY + rayon
     private static func lireEntier(message: String) -> Int {
         while true {
             print(message, terminator: " ")
-            if let input = readLine(), let nombre = Int(input) {
+            
+            // SÉCURITÉ ANTI-BOUCLE INFINIE
+            // Si readLine ne renvoie rien (bug terminal), on arrête tout de suite le programme.
+            guard let input = readLine() else {
+                print("\nErreur critique : Impossible de lire le clavier.")
+                exit(0) // Coupe le programme net
+            }
+
+            if let nombre = Int(input) {
                 return nombre
             }
             print("Ce n'est pas un nombre valide. Réessayez.")
