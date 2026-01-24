@@ -77,7 +77,7 @@ protocol PlateauProtocol{
 struct Plateau : PlateauProtocol{
     private var tab :[Position:Carte]=[:]
     private var joueurs: [Joueur]
-
+     private var premierePositionPosee: Position? = nil
     init(joueurs:[Joueur]){
         self.tab=[:]
         self.joueurs=joueurs
@@ -159,7 +159,7 @@ struct Plateau : PlateauProtocol{
     func possibilité_poser_carte(_ c : Carte,_ pos : Position)->Bool{
         
         //vérifier si la position et la carte fournie sont valides
-        assert(c.valeur >= 1 && c.valeur <= 9 ,"préconditions non respectées")
+        assert(c.valeur >= 1 && c.valeur <= 9 , "préconditions non respectées")
         // 2. Vérifier la règle de recouvrement
         guard recouvrement_valide(c, pos) else {
             return false
@@ -179,6 +179,9 @@ struct Plateau : PlateauProtocol{
     }
     mutating func poser_carte(_ c: Carte, _ pos: Position) {
         assert(possibilité_poser_carte(c, pos), "Coup invalide")
+        if tab.isEmpty {
+        premierePositionPosee = pos
+    }
         tab[pos] = c
     }
     func carte_position(_ pos: Position) -> Carte? {
@@ -276,5 +279,8 @@ struct Plateau : PlateauProtocol{
         //Retour final
         return gagnant
     }
+func premierePosition() -> Position? {
+    return premierePositionPosee
+}
 
 }
