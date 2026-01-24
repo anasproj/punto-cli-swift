@@ -7,6 +7,7 @@ Interface.introduction()
 let j1Nom = "Joueur 1"
 let j2Nom = "Joueur 2"
 
+var j1CommenceLaManche = true
 var jeu = Jeu(nomJ1: j1Nom, couleurJ1: .rouge, nomJ2: j2Nom, couleurJ2: .bleu)
 
 // Variable pour savoir si on continue de jouer
@@ -17,6 +18,10 @@ while partieEnCours {
     //DEBUT D'UNE MANCHE
     var mancheTerminee = false
     
+    // On définit qui commence cette manche précise
+    jeu.j1.sonTour = j1CommenceLaManche
+    jeu.j2.sonTour = !j1CommenceLaManche
+
     // On affiche le plateau vide au début
     Interface.reinitialiserAffichagePlateau()
     Interface.afficherPlateau(plateau: jeu.plateau)
@@ -117,6 +122,9 @@ while partieEnCours {
     } else {
         //PRÉPARATION DE LA MANCHE SUIVANTE
         Interface.message("\n Personne n'a encore 2 victoires. On lance la manche suivante !")
+
+        // On inverse qui commencera la prochaine fois
+        j1CommenceLaManche = !j1CommenceLaManche
         
         // 1. On sauvegarde les scores actuels
         let scoreJ1 = jeu.j1.consulter_score()
