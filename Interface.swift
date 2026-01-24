@@ -170,4 +170,8 @@ let maxY = centreY + rayon
         let y = lireEntier(message: "Ligne   (y) :")
         return Position(x: x, y: y)
     }
+    static func reinitialiserAffichagePlateau() {
+    centreAffichage = nil
+}
+
 }

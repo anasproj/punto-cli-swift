@@ -31,6 +31,7 @@ while partieEnCours {
     var mancheTerminee = false
     
     // On affiche le plateau vide au début
+    Interface.reinitialiserAffichagePlateau()
     Interface.afficherPlateau(plateau: jeu.plateau)
     
     while !mancheTerminee {
@@ -68,6 +69,7 @@ while partieEnCours {
         }
         
         // D. Affichage après le coup
+        
         Interface.afficherPlateau(plateau: jeu.plateau)
         
         // E. Vérification victoire manche
