@@ -77,10 +77,12 @@ protocol PlateauProtocol{
 struct Plateau : PlateauProtocol{
     private var tab :[Position:Carte]=[:]
     private var joueurs: [Joueur]
-     private var premierePositionPosee: Position? = nil
+    private var nbCartesPosees: Int
+    private var premierePositionPosee: Position? = nil
     init(joueurs:[Joueur]){
         self.tab=[:]
         self.joueurs=joueurs
+        self.nbCartesPosees = 0
     }
     private func recouvrement_valide(_ c : Carte,_ pos : Position)->Bool{
         if let ancienne=tab[pos]{
@@ -183,6 +185,7 @@ struct Plateau : PlateauProtocol{
         premierePositionPosee = pos
     }
         tab[pos] = c
+        nbCartesPosees += 1
     }
     func carte_position(_ pos: Position) -> Carte? {
         return tab[pos]
@@ -240,7 +243,7 @@ struct Plateau : PlateauProtocol{
         }
 
         //Vérification fin de pioche / plateau rempli
-        if gagnant == nil && tab.count >= 36 {
+        if gagnant == nil && self.nbCartesPosees >= 36 {
 
         var meilleurJoueur: Joueur? = nil
         var maxS4 = -1
