@@ -100,6 +100,7 @@ struct Plateau : PlateauProtocol{
         if plateau_est_vide() {
             return true
         }
+        if tab[pos] != nil { return true }
         //Vérifier les cases adjacentes
         var trouveAdjacente = false
         var dy = -1
