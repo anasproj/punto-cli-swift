@@ -30,12 +30,24 @@ while partieEnCours {
         
         // A. Identifier le joueur dont c'est le tour
         //'Jeu' est une struct, on doit modifier la copie stockée dans jeu
-        var joueurActuel = jeu.j1.sonTour ? jeu.j1 : jeu.j2
+        var joueurActuel: Joueur
+        if jeu.j1.sonTour {
+            joueurActuel = jeu.j1
+        } else {
+            joueurActuel = jeu.j2
+        }
+
         
         // B. Tirer une carte
         if joueurActuel.est_vide_pioche() {
             //On vérifie si l'autre joueur a encore des cartes
-            let autreJoueur = jeu.j1.sonTour ? jeu.j2 : jeu.j1
+            let autreJoueur: Joueur
+            if jeu.j1.sonTour {
+                autreJoueur = jeu.j2
+            } else {
+                autreJoueur = jeu.j1
+            }
+
             
             if autreJoueur.est_vide_pioche() {
                 // Si les deux n'ont plus de cartes, la manche est finie
