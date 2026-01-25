@@ -55,7 +55,12 @@ while partieEnCours {
             
             // Si seul le joueur actuel est vide, il passe juste son tour
             Interface.message("La pioche de \(joueurActuel.nom) est vide ! Il passe son tour.")
-            jeu.changement_joueur()
+            // On récupère le tuple (nouveauJ1, nouveauJ2)
+            let (nouveauJ1, nouveauJ2) = Joueur.changement_joueur(j1: jeu.j1, j2: jeu.j2)
+
+            // On met à jour l'état du jeu
+            jeu.j1 = nouveauJ1
+            jeu.j2 = nouveauJ2
             continue
         }
         
@@ -106,7 +111,12 @@ while partieEnCours {
         }
         else {
             //On passe juste au joueur suivant.
-            jeu.changement_joueur()
+            // On récupère le tuple (nouveauJ1, nouveauJ2)
+            let (nouveauJ1, nouveauJ2) = Joueur.changement_joueur(j1: jeu.j1, j2: jeu.j2)
+
+            // On met à jour l'état du jeu
+            jeu.j1 = nouveauJ1
+            jeu.j2 = nouveauJ2
         }
     }
     

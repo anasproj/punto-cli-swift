@@ -15,8 +15,6 @@ protocol ProtocolJeu {
     // init_jeu : Nom1 x Couleur1 x Nom2 x Couleur2 -> Jeu
     init(nomJ1: String, couleurJ1: Couleur, nomJ2: String, couleurJ2: Couleur)
 
-    mutating func changement_joueur()
-
     func victoire_jeu(joueur: Joueur) -> Bool
 }
 
@@ -42,24 +40,6 @@ struct Jeu: ProtocolJeu {
     }
 
 
-    /*||Rôle : Change le joueur qui joue
-    ||Pré : 
-    ||Post : le nouveau joueur n'est pas le même que l'ancien
-    ||Résultat : Donne la Pioche à  l'autre joueur :
-    Change SonTour à  Vrai l'autre joueur et Faux au joueur actuel*/
-    mutating func changement_joueur() {
-        //Si c'etait le tour du j1
-        if (self.j1.sonTour == true) {
-            self.j1.sonTour = false
-            self.j2.sonTour = true
-        }
-        //Si c'etait le tour du j2
-        else {
-            self.j2.sonTour = false
-            self.j1.sonTour = true
-        }
-
-    }
 
 
     /*||Rôle : Compte le nombre de parties gagnées, et regarde si égale 2 
