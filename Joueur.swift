@@ -38,6 +38,8 @@ protocol ProtocolJoueur {
     //Ajouter_victoire_manche : Joueur -> Joueur
     mutating func ajouter_victoire_manche()
 
+    static func changement_joueur(j1: Joueur, j2: Joueur) -> (Joueur, Joueur)
+
 
 }
 
@@ -158,5 +160,28 @@ struct Joueur: ProtocolJoueur {
         assert(self.score < 2, "Erreur : Le joueur a déjà 2 victoires.")
         self.score += 1
     }
+
+
+    /*||Rôle : Change le joueur qui joue
+    ||Pré : 
+    ||Post : le nouveau joueur n'est pas le même que l'ancien
+    ||Résultat : Donne la Pioche à  l'autre joueur :
+    Change SonTour à  Vrai l'autre joueur et Faux au joueur actuel*/
+     static func changement_joueur(j1: Joueur, j2: Joueur) -> (Joueur, Joueur) {
+
+        var nouveauJ1 = j1
+        var nouveauJ2 = j2
+
+        if j1.sonTour {
+            nouveauJ1.sonTour = false
+            nouveauJ2.sonTour = true
+        } else {
+            nouveauJ1.sonTour = true
+            nouveauJ2.sonTour = false
+        }
+
+        return (nouveauJ1, nouveauJ2)
+    }
+
 
  }
