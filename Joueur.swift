@@ -50,6 +50,8 @@ struct Joueur: ProtocolJoueur {
     public private(set) var score: Int
     public var sonTour: Bool
     var pioche: [Carte]
+    let capacity : Int
+    var taille : Int
 
     /*init : 
     ||Rôle : Crée un nouveau joueur 
@@ -63,6 +65,8 @@ struct Joueur: ProtocolJoueur {
         self.couleur = couleur
         self.score = 0
         self.sonTour = false
+        self.capacity=18
+        self.taille=18
 
         //Creer une carte sans importance, qui sers à juste remplir le tableau
         let carteParDefaut = Carte(couleur: self.couleur, valeur: 1)!
@@ -118,17 +122,10 @@ struct Joueur: ProtocolJoueur {
     Tirer : Joueur -> Joueur x Carte */
     mutating func tirer() -> Carte {
             assert(self.est_vide_pioche() == false, "Erreur : Pioche Vide !")
-            let indexDerniereCarte = self.pioche.count-1
+            let indexDerniereCarte = self.taille-1
             let carteTiree = self.pioche[indexDerniereCarte]
-            
+            self.taille-=1
 
-            var nouvellePioche = Array(repeating:self.pioche[0], count:indexDerniereCarte)
-
-            // On recopie la pioche sans la derniere carte
-            for i in 0..<indexDerniereCarte {
-                nouvellePioche[i]=self.pioche[i]
-            }
-            self.pioche=nouvellePioche
             return carteTiree  
     }
 
@@ -138,7 +135,7 @@ struct Joueur: ProtocolJoueur {
     /*Est_vide_pioche : Joueur -> Bool
     Role : indique si le joueur n'a plus de cates (utile pour la condition d'égalité/fin de manche)*/
     func est_vide_pioche() -> Bool {
-        return self.pioche.count == 0
+        return self.taille == 0
     }
 
 
